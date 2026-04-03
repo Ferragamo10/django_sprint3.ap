@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="page-title">Лента записей</h1>
+
+<div class="posts-list">
+    {% for post in post_list %}
+        <article class="post">
+            <h2 class="post-title">
+                <a href="{% url 'blog:post_detail' post.id %}">{{ post.title }}</a>
+            </h2>
+            <div class="post-meta">
+                <span class="post-date">{{ post.pub_date|date:"d E Y" }}</span>
+                <span class="post-author">{{ post.author.username }}</span>
+                {% if post.location %}
+                    <span class="post-location">{{ post.location.name }}</span>
+                {% else %}
+                    <span class="post-location">Планета Земля</span>
+                {% endif %}
+                <span class="post-category">{{ post.category.title }}</span>
+            </div>
+            <div class="post-text">
+                <p>{{ post.text|truncatewords:50 }}</p>
+            </div>
+        </article>
+    {% empty %}
+        <p>Нет опубликованных постов.</p>
+    {% endfor %}
+</div>
+{% endblock %}

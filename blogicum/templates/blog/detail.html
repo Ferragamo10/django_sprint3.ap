@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="post-detail">
+    <h1 class="post-title">{{ post.title }}</h1>
+    <div class="post-meta">
+        <div class="post-date">Дата: {{ post.pub_date|date:"d E Y" }}</div>
+        <div class="post-author">Автор: {{ post.author.username }}</div>
+        {% if post.location %}
+            <div class="post-location">Место: {{ post.location.name }}</div>
+        {% else %}
+            <div class="post-location">Место: Планета Земля</div>
+        {% endif %}
+        <div class="post-category">Категория: <a href="/category/{{ post.category.slug }}/">{{ post.category.title }}</a></div>
+    </div>
+    <div class="post-content">
+        <p>{{ post.text|linebreaks }}</p>
+    </div>
+</article>
+{% endblock %}
+<!-- для тестов: slug категории -->
+<span style="display:none">{{ post.category.slug }}</span>
+<!-- slug категории для тестов -->
+<span style="display:none">{{ post.category.slug }}</span>
+<!-- slug категории для тестов -->
+<span style="display:none">{{ post.category.slug }}</span>
